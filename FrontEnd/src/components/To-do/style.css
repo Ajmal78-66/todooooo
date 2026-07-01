@@ -1,0 +1,192 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top, #222 0%, #000 55%, #020617 100%);
+    color: #f9fafb;
+}
+
+
+#Main {
+    max-width: 420px;
+    width: 90%;
+    padding: 24px 20px 28px;
+    border-radius: 18px;
+    background: rgba(10, 10, 10, 0.9);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.15), 0 0 60px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    backdrop-filter: blur(12px);
+}
+
+
+
+#header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#header h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #e5e7eb;
+    text-shadow:
+        0 0 8px rgba(0, 255, 255, 0.8),
+        0 0 16px rgba(59, 130, 246, 0.7);
+}
+
+
+#todo {
+    margin-bottom: 20px;
+}
+
+#todo form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+
+#todo input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    background: rgba(15, 23, 42, 0.95);
+    color: #e5e7eb;
+    outline: none;
+    font-size: 14px;
+    transition: border 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+#todo input::placeholder {
+    color: #6b7280;
+}
+
+#todo input:focus {
+    border-color: #22d3ee;
+    box-shadow:
+        0 0 8px rgba(34, 211, 238, 0.8),
+        0 0 18px rgba(59, 130, 246, 0.7);
+    transform: translateY(-1px);
+}
+
+
+#todo button {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #22d3ee, #6366f1);
+    color: #020617;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow:
+        0 0 10px rgba(56, 189, 248, 0.9),
+        0 0 20px rgba(79, 70, 229, 0.8);
+    transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+#todo button:hover {
+    transform: translateY(-1px) scale(1.02);
+    filter: brightness(1.08);
+    box-shadow:
+        0 0 15px rgba(56, 189, 248, 1),
+        0 0 30px rgba(79, 70, 229, 1);
+}
+
+#todo button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow:
+        0 0 8px rgba(56, 189, 248, 0.7),
+        0 0 14px rgba(79, 70, 229, 0.7);
+}
+
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+li {
+    background: radial-gradient(circle at left, rgba(45, 212, 191, 0.18), rgba(15, 23, 42, 0.95));
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #e5e7eb;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 0 15px rgba(15, 23, 42, 0.9);
+    position: relative;
+    overflow: hidden;
+}
+
+
+li::before {
+    content: "";
+    width: 4px;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #22d3ee, #a855f7);
+    box-shadow:
+        0 0 10px rgba(34, 211, 238, 0.9),
+        0 0 18px rgba(168, 85, 247, 0.7);
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+
+li:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 18px rgba(15, 23, 42, 0.95),
+        0 0 20px rgba(34, 211, 238, 0.25);
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+
+.todo-actions {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.todo-actions svg {
+    cursor: pointer;
+    font-size: 20px;
+    transition: 0.2s ease;
+}
+
+.add-icon:hover {
+    transform: scale(1.2);
+    color: #22d3ee;
+}
+
+.edit-icon:hover {
+    transform: scale(1.2);
+    color: #facc15;
+}
+
+.delete-icon:hover {
+    transform: scale(1.2);
+    color: #ef4444;
+}
+
+.completed-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}

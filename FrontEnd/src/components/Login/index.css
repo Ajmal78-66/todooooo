@@ -1,0 +1,184 @@
+/* Background - premium gradient */
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #141e30, #0a0f1f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Glass 3D Card */
+#main {
+    width: 350px;
+    padding: 40px 35px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+
+    /* Glass blur effect */
+    backdrop-filter: blur(15px);
+
+    /* 3D glowing border */
+    border: 2px solid rgba(255, 255, 255, 0.15);
+
+    /* Premium shadow */
+    box-shadow:
+        0 0 30px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(0, 128, 255, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+
+    text-align: center;
+}
+
+/* Title */
+#main h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 10px #3a86ff,
+        0 0 25px #3a86ff80;
+}
+
+/* Inputs - glass 3D */
+
+
+/* Glow when typing */
+#UserName:focus,
+#password:focus {
+    border: 1px solid #3a86ff;
+    box-shadow: 0 0 10px #3a86ff;
+}
+
+/* Neon 3D Button */
+#Sing_In {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+
+    border: none;
+    border-radius: 20px;
+
+    background: linear-gradient(145deg, #3a86ff, #1555c0);
+
+    box-shadow:
+        0 0 15px #3a86ffcc,
+        0 0 30px #3a86ff88,
+        0 3px 10px #0a0a0a;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Hover pop effect */
+#Sing_In:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 25px #3a86ff,
+        0 0 45px #3a86ff88;
+}
+
+/* Press effect */
+#Sing_In:active {
+    transform: translateY(2px);
+    box-shadow:
+        inset 4px 4px 12px rgba(0, 0, 0, 0.6),
+        inset -4px -4px 12px rgba(255, 255, 255, 0.1);
+}
+
+/* Validation message */
+#msg {
+    color: #fff;
+    margin-top: 15px;
+    font-size: 14px;
+    text-shadow: 0 0 10px #3a86ff;
+}
+
+#main:hover {
+    transform: scale(1.02);
+    box-shadow:
+        0 0 35px rgba(0, 128, 255, 0.35),
+        0 0 70px rgba(0, 128, 255, 0.20),
+        0 0 20px rgba(255, 255, 255, 0.1);
+    transition: 0.25s ease-in-out;
+}
+
+#UserName:hover,
+#password:hover {
+    border: 1px solid #3a86ff;
+    box-shadow: 0 0 10px #3a86ff80;
+}
+
+#Sing_In:hover {
+    box-shadow:
+        0 0 30px #3a86ff,
+        0 0 55px #3a86ff88,
+        0 3px 10px #000;
+    transform: translateY(-3px);
+}
+
+
+
+/* Animate title when hovering the main card */
+#main h1 {
+    transition: transform 0.4s ease, text-shadow 0.4s ease;
+}
+
+#main:hover h1 {
+    transform: translateY(-18px);
+    /* moves the text up */
+    text-shadow: 0 0 25px #3a86ffcc;
+    /* glowing effect */
+}
+
+#link {
+    display: block;
+    margin-top: 18px;
+
+    color: #3a86ff;
+    font-size: 15px;
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: 0.25s ease-in-out;
+    text-shadow: 0 0 8px #3a86ff60;
+}
+
+#link:hover {
+    color: #70a8ff;
+    text-shadow: 0 0 12px #3a86ffcc;
+    transform: translateY(-2px);
+}
+
+#link:active {
+    transform: translateY(1px);
+    opacity: 0.7;
+}
+
+#UserName,
+#password {
+    width: 85%;
+    padding: 12px;
+    margin: 12px 0;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+
+    box-shadow:
+        inset 4px 4px 10px rgba(0, 0, 0, 0.4),
+        inset -4px -4px 10px rgba(255, 255, 255, 0.05);
+
+    outline: none;
+    transition: 0.25s;
+}
