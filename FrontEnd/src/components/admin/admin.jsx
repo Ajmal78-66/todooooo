@@ -1,12 +1,11 @@
 import { useEffect } from "react";
-import axios from "axios";
+import api from "../../lib/api";
 
 const Admin = () => {
-
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await axios.get("http://localhost:8998/user");
+        const res = await api.get("/user");
         console.log(res.data);
       } catch (error) {
         console.error(error);
@@ -24,4 +23,3 @@ const Admin = () => {
 };
 
 export default Admin;
-

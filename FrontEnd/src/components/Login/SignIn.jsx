@@ -1,73 +1,97 @@
-import { useState } from "react"
-import "./index.css"
-import axios from "axios"
-import {Link} from "react-router-dom"
-import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
+import "./index.css";
+import api from "../../lib/api";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Sign(props) {
+  const navigate = useNavigate();
 
-const navigate = useNavigate()
+  const [UserName, SetUserName] = useState("");
+  const [Password, SetPassword] = useState("");
+  const [error, setError] = useState("");
 
-const [UserName, SetUserName] = useState("")
-const [Password, SetPassword] = useState("")
-
- useEffect(() => {
+  useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
       navigate("/todo");
     }
-  }, []);
-  
+  }, [navigate]);
 
-const submit = (e)=>{
-e.preventDefault()
+  const submit = async (e) => {
+    e.preventDefault();
+    setError("");
 
-if(!UserName && !Password){
-  alert("Enter UserName And Password")
-  return
-}
+    if (!UserName.trim() && !Password) {
+      setError("Enter username and password");
+      return;
+    }
 
- else if(!UserName){
-  alert("Enter UserName")
-  return
-}
+    if (!UserName.trim()) {
+      setError("Enter username");
+      return;
+    }
 
-else if(!Password){
-  alert("Enter Password")
-  return
+    if (!Password) {
+      setError("Enter password");
+      return;
+    }
 
-}
+    try {
+      const res = await api.post(props.api, { UserName, Password });
 
-axios.post(`http://localhost:8998${props.api}`,{ UserName,Password})
-.then((res) => {alert(res.data.message)
-  if(res.data.message === "Login successful"){
-     localStorage.setItem("token", res.data.token);
-      localStorage.setItem("userId", res.data.user._id);
-navigate("/todo")
-  }
-})
-.catch((err)=> console.log(err))
+      if (res.data.message === "Login successful") {
+        localStorage.setItem("token", res.data.token);
+        localStorage.setItem("userId", res.data.user._id);
+        navigate("/todo");
+        return;
+      }
 
- 
+      if (res.data.message === "Signup successful") {
+        navigate("/");
+        return;
+      }
 
-}
+      setError(res.data.message || "Something went wrong");
+    } catch (err) {
+      setError(err.response?.data?.message || err.response?.data?.error || "Request failed");
+    }
+  };
 
   return (
     <div>
       <div id="main">
-      <form onSubmit={submit}><h1> NEXOS {props.name}</h1>
-      <input type="text" id="UserName" placeholder="Enter UserName" name="UserName" onChange={(e)=> SetUserName (e.target.value)} /> 
-      <br /> <input type="password" id="password" placeholder="password" name="Password" onChange={(e)=> SetPassword (e.target.value)} />
-      <br /> <button id="Sing_In" type="submit" >{props.buttons}</button>
-      <Link 
-    to={props.login === "Sign Up" ? "/Signup" : "/"} 
-    id="link"
-     >{props.login}
-     </Link>
-
-      </form>
-      </div> 
+        <form onSubmit={submit}>
+          <h1> NEXOS {props.name}</h1>
+          <input
+            type="text"
+            id="UserName"
+            placeholder="Enter UserName"
+            name="UserName"
+            value={UserName}
+            onChange={(e) => SetUserName(e.target.value)}
+          />
+          <br />
+          <input
+            type="password"
+            id="password"
+            placeholder="password"
+            name="Password"
+            value={Password}
+            onChange={(e) => SetPassword(e.target.value)}
+          />
+          <br />
+          {error && <p style={{ color: "red" }}>{error}</p>}
+          <button id="Sing_In" type="submit">
+            {props.buttons}
+          </button>
+          <Link
+            to={props.login === "Sign Up" ? "/Signup" : "/"}
+            id="link"
+          >
+            {props.login}
+          </Link>
+        </form>
+      </div>
     </div>
-  )
+  );
 }

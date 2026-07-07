@@ -1,17 +1,14 @@
-import Sign from "./SignIn"
+import Sign from "./SignIn";
 
-export default function SignMain () {
-
-    return (
-        <div>
-  
-       <Sign 
-  name="SIGN UP" 
-  login="Sign In"
-  buttons="Sign Up"
-  api="/signUp"
-/>
-        </div>
-    )
+export default function SignupPage() {
+  return (
+    <div>
+      <Sign
+        name="SIGN UP"
+        login="Sign In"
+        buttons="Sign Up"
+        api="/signup"
+      />
+    </div>
+  );
 }
-  
