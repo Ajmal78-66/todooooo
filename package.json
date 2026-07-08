@@ -1,0 +1,15 @@
+{
+    "name": "nexos-app",
+    "version": "1.0.0",
+    "description": "MERN Todo App",
+    "main": "BackEnd/server.js",
+    "scripts": {
+        "start": "node BackEnd/server.js",
+        "dev": "node BackEnd/server.js",
+        "install-all": "npm install && cd BackEnd && npm install && cd ../FrontEnd && npm install",
+        "build": "cd FrontEnd && npm run build"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}
