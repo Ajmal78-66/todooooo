@@ -8,7 +8,7 @@ const API_URL = (() => {
   if (typeof window !== "undefined" && window.location.hostname === "127.0.0.1") {
     return "http://127.0.0.1:3000";
   }
-  return "https://todooos-2.onrender.com";
+  return "https://todooooo-2.onrender.com";
 })();
 
 const api = axios.create({
