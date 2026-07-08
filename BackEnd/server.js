@@ -11,9 +11,20 @@ const todoRoutes = require("./servers/todo");
 
 const app = express();
 
+app.set("trust proxy", 1);
+
+const configuredOrigins = [process.env.CLIENT_URL, process.env.FRONTEND_URL]
+  .flatMap((value) => (value ? value.split(",").map((origin) => origin.trim()).filter(Boolean) : []));
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (!origin || configuredOrigins.length === 0 || configuredOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
     credentials: true,
   })
 );

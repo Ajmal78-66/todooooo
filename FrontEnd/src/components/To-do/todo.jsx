@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import "./style.css";
 import { useNavigate } from "react-router-dom";
 import { TiTick } from "react-icons/ti";
@@ -13,7 +13,7 @@ export default function ToDo() {
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
 
-  const GetTodo = async () => {
+  const GetTodo = useCallback(async () => {
     try {
       const res = await api.get("/todos");
 
@@ -32,7 +32,7 @@ export default function ToDo() {
       setError("Failed to load todos");
       setTodo([]);
     }
-  };
+  }, [navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -91,8 +91,14 @@ export default function ToDo() {
       return;
     }
 
-    GetTodo();
-  }, [navigate]);
+    const loadTodos = async () => {
+      await GetTodo();
+    };
+
+    queueMicrotask(() => {
+      void loadTodos();
+    });
+  }, [GetTodo, navigate]);
 
   return (
     <div id="todo-page">

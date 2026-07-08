@@ -4,6 +4,8 @@ const jwt = require("jsonwebtoken");
 const router = express.Router();
 const LoginModel = require("../MongoDb/model");
 
+const jwtSecret = process.env.JWT_SECRET || "dev_secret_change_me_in_production";
+
 router.post("/", async (req, res) => {
   const { UserName, Password } = req.body;
 
@@ -24,7 +26,7 @@ router.post("/", async (req, res) => {
       return res.status(401).json({ message: "Invalid user name or password" });
     }
 
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ id: user._id }, jwtSecret, {
       expiresIn: "7d",
     });
 

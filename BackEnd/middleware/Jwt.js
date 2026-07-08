@@ -1,5 +1,7 @@
 const jwt = require("jsonwebtoken");
 
+const jwtSecret = process.env.JWT_SECRET || "dev_secret_change_me_in_production";
+
 const JwtVerify = (req, res, next) => {
   const authHeader = req.header("Authorization");
 
@@ -12,7 +14,7 @@ const JwtVerify = (req, res, next) => {
     : authHeader;
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, jwtSecret);
     req.user = decoded;
     next();
   } catch (err) {
